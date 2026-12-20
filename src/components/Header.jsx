@@ -59,8 +59,8 @@ const MEGA_MENUS = {
     eyebrow: 'PLATTZONR ECOSYSTEM',
     items: [
       { label: 'Google Play Store', href: ZONR_LINKS.playStore, external: true, desc: 'com.parkspace.parkspace · v1.0.0' },
-      { label: 'ZONR Web Portal', href: ZONR_LINKS.webPortal, external: true, desc: 'Docs, Support & Direct APK' },
-      { label: 'Direct Android APK', href: ZONR_LINKS.apkDownload, external: true, desc: '32 MB · Android 7.0+' },
+      { label: 'Wildarion · PlatzZonr', href: ZONR_LINKS.webPortal, external: true, desc: 'wildariontechnologies.win/#platzzonr' },
+      { label: 'Download App & Specs', href: '#download-app', desc: '32 MB · Android 7.0+' },
       { label: 'Privacy & Terms', href: ZONR_LINKS.privacy, external: true, desc: 'Zero Third-Party Data Sharing' },
     ],
     featuredTitle: 'AT A GLANCE',

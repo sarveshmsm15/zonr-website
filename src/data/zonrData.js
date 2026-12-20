@@ -1,10 +1,10 @@
 export const ZONR_LINKS = {
   playStore: 'https://play.google.com/store/apps/details?id=com.parkspace.parkspace&pcampaignid=web_share',
-  webPortal: 'https://zonr-admin.netlify.app/app/',
-  apkDownload: 'https://zonr-admin.netlify.app/api/app/download',
+  webPortal: 'https://wildariontechnologies.win/#platzzonr',
+  apkDownload: 'https://wildariontechnologies.win/#platzzonr',
   instagram: 'https://www.instagram.com/zonrapp?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==',
   showcase: 'https://sarveshmsm15.github.io/zonr-smart-parking/',
-  wildarion: 'https://wildarion.netlify.app/',
+  wildarion: 'https://wildariontechnologies.win/',
   privacy: 'https://sarveshmsm15.github.io/platzzonr-app/privacy/',
   phone: '+91 94459 30434',
   supportEmail: 'zonr.support@gmail.com',

@@ -183,7 +183,7 @@ export default function AppDownloadHub() {
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '1.85rem' }}>
                 <a
-                  href={ZONR_LINKS.apkDownload}
+                  href={ZONR_LINKS.playStore}
                   target="_blank"
                   rel="noreferrer"
                   className="star-btn"
@@ -193,17 +193,17 @@ export default function AppDownloadHub() {
                     color: '#1d1a1f',
                   }}
                 >
-                  <Download size={15} />
-                  DOWNLOAD APK (v1.0.0)
+                  <Smartphone size={15} />
+                  GOOGLE PLAY STORE
                 </a>
                 <a
-                  href={ZONR_LINKS.playStore}
+                  href={ZONR_LINKS.webPortal}
                   target="_blank"
                   rel="noreferrer"
                   className="star-btn outline-white"
                 >
-                  <Smartphone size={15} />
-                  GOOGLE PLAY STORE
+                  <Download size={15} />
+                  WILDARION · PLATTZONR
                 </a>
               </div>
 

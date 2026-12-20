@@ -73,19 +73,19 @@ export default function FooterCTA({ selectedFeature, onCloseFeature }) {
               marginTop: '2.2rem',
             }}
           >
-            <a href={ZONR_LINKS.apkDownload} target="_blank" rel="noreferrer" className="star-btn outline-white">
+            <a href={ZONR_LINKS.playStore} target="_blank" rel="noreferrer" className="star-btn outline-white">
               <Smartphone size={15} />
-              DOWNLOAD APK (v1.0.0)
+              GOOGLE PLAY STORE
             </a>
             <a
-              href={ZONR_LINKS.playStore}
+              href={ZONR_LINKS.webPortal}
               target="_blank"
               rel="noreferrer"
               className="star-btn"
               style={{ background: '#fff', color: '#322c2c', borderColor: '#fff' }}
             >
               <Globe size={15} />
-              GOOGLE PLAY STORE
+              WILDARION · PLATTZONR
             </a>
           </div>
         </div>
