@@ -8,7 +8,7 @@ export const ZONR_LINKS = {
   privacy: 'https://sarveshmsm15.github.io/platzzonr-app/privacy/',
   phone: '+91 94459 30434',
   supportEmail: 'zonr.support@gmail.com',
-  founderEmail: 'sarveshmsm15@gmail.com',
+  founderEmail: 'support@wildariontechnologies.win',
   devEmail: 'kaushal.build@gmail.com',
 };
 

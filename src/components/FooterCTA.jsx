@@ -234,7 +234,18 @@ export default function FooterCTA({ selectedFeature, onCloseFeature }) {
             opacity: 0.85,
           }}
         >
-          <span>© 2026 ZONR · Wildarion Technologies. All Rights Reserved.</span>
+          <span>
+            © 2026 ZONR ·{' '}
+            <a
+              href={ZONR_LINKS.wildarion}
+              target="_blank"
+              rel="noreferrer"
+              style={{ textDecoration: 'underline', fontWeight: 700 }}
+            >
+              Wildarion Technologies
+            </a>
+            . All Rights Reserved.
+          </span>
           <span>PlatzZonr (com.parkspace.parkspace) · v1.0.0</span>
         </div>
       </footer>
