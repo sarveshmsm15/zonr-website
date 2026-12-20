@@ -237,14 +237,12 @@ export default function Header() {
             </div>
 
             <a
-              href={ZONR_LINKS.playStore}
-              target="_blank"
-              rel="noreferrer"
+              href="#download-app"
               className="hidden md:inline-flex star-btn outline-white"
               style={{ padding: '0.58rem 1.25rem', fontSize: '0.7rem' }}
             >
               <Smartphone size={13} />
-              GET APP
+              DOWNLOAD APP
             </a>
 
             <button

@@ -88,8 +88,8 @@ export default function Hero() {
             pointerEvents: 'auto',
           }}
         >
-          <a href="#levels" className="star-btn outline-white">
-            EXPLORE SPACES
+          <a href="#download-app" className="star-btn outline-white">
+            DOWNLOAD APK (32 MB)
           </a>
           <a
             href={ZONR_LINKS.playStore}
@@ -98,7 +98,7 @@ export default function Hero() {
             className="star-btn"
             style={{ background: '#fff', color: '#322c2c', borderColor: '#fff' }}
           >
-            GET PLATTZONR
+            GET ON GOOGLE PLAY
           </a>
         </div>
       </div>
