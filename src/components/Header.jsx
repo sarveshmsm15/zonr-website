@@ -114,27 +114,11 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [liveBays, setLiveBays] = useState(812);
-  const [timeStr, setTimeStr] = useState('LIVE');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date();
-      setTimeStr(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-      setLiveBays((prev) => {
-        const delta = Math.floor(Math.random() * 5) - 2;
-        return Math.max(780, Math.min(845, prev + delta));
-      });
-    };
-    updateClock();
-    const id = setInterval(updateClock, 8000);
-    return () => clearInterval(id);
   }, []);
 
   const currentMenu = activeMenu ? MEGA_MENUS[activeMenu] : null;
@@ -218,24 +202,8 @@ export default function Header() {
             )}
           </nav>
 
-          {/* Right Live Parking Pill + CTA */}
+          {/* Right CTA */}
           <div className="flex items-center gap-3">
-            <div className="hidden sm:inline-flex available-container">
-              <span className="available-dot" />
-              <span className="p-badge">P</span>
-              <span
-                style={{
-                  fontSize: '0.68rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.1em',
-                  color: '#fff',
-                  textTransform: 'uppercase',
-                }}
-              >
-                {liveBays} BAYS / {timeStr}
-              </span>
-            </div>
-
             <a
               href="#download-app"
               className="hidden md:inline-flex star-btn outline-white"

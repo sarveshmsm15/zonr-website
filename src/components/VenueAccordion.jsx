@@ -28,11 +28,12 @@ export default function VenueAccordion({ onSelectFeature }) {
         {/* Oval-masked architectural centerpiece */}
         <div
           style={{
-            maxWidth: '720px',
+            width: '100%',
+            maxWidth: '1120px',
             margin: '0 auto',
             borderRadius: '999px',
             overflow: 'hidden',
-            aspectRatio: '16 / 8.5',
+            aspectRatio: '16 / 9.2',
             boxShadow: '0 24px 60px rgba(50, 44, 44, 0.16)',
           }}
         >
