@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUp, Phone, Mail, MapPin, Smartphone, Globe, X, CheckCircle2 } from 'lucide-react';
+import { ArrowUp, Phone, Mail, MapPin, Smartphone, Globe, X, CheckCircle2, Instagram } from 'lucide-react';
 import { ZONR_LINKS } from '../data/zonrData';
 
 export default function FooterCTA({ selectedFeature, onCloseFeature }) {
@@ -58,7 +58,7 @@ export default function FooterCTA({ selectedFeature, onCloseFeature }) {
             ANDROID LIVE · WEB PORTAL READY
           </div>
           <h2 className="title-section white" style={{ fontSize: 'clamp(2.8rem, 5.5vw, 5.2rem)' }}>
-            PARK SMARTER. MOVE BETTER.
+            PARK SMARTER MOVE BETTER.
           </h2>
           <p className="paragraph white" style={{ marginTop: '1rem', maxWidth: '580px', marginInline: 'auto' }}>
             Download PlatzZonr (v1.0.0) on Google Play, explore the ZONR Web Portal, or partner your
@@ -142,8 +142,19 @@ export default function FooterCTA({ selectedFeature, onCloseFeature }) {
             ))}
           </div>
 
-          {/* Center: Wordmark + Tagline */}
+          {/* Center: Wordmark + Logo + Instagram + Tagline */}
           <div style={{ textAlign: 'center' }}>
+            <img
+              src="./images/zonr-logo.png"
+              alt="ZONR Official Logo"
+              style={{
+                width: '62px',
+                height: '62px',
+                borderRadius: '14px',
+                margin: '0 auto 0.75rem',
+                boxShadow: '0 10px 28px rgba(0,0,0,0.28)',
+              }}
+            />
             <div
               style={{
                 fontFamily: 'var(--font-display)',
@@ -160,6 +171,18 @@ export default function FooterCTA({ selectedFeature, onCloseFeature }) {
             </div>
             <div style={{ fontSize: '0.78rem', opacity: 0.78, marginTop: '0.35rem' }}>
               Founded by M. Sarvesh Maran &amp; Kavusik B. · Wildarion Technologies
+            </div>
+            <div style={{ marginTop: '1.15rem', display: 'flex', justifyContent: 'center' }}>
+              <a
+                href={ZONR_LINKS.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="star-btn outline-white"
+                style={{ padding: '0.55rem 1.25rem', fontSize: '0.7rem' }}
+              >
+                <Instagram size={15} />
+                FOLLOW US ON INSTAGRAM (@ZONRAPP)
+              </a>
             </div>
           </div>
 

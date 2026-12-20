@@ -581,15 +581,15 @@ button {
 
 .venue-rotated-title {
   position: absolute;
-  bottom: 2.5rem;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%) rotate(-90deg);
+  transform: translate(-50%, -50%) rotate(-90deg);
   transform-origin: center center;
   white-space: nowrap;
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+  font-size: clamp(1.35rem, 2.1vw, 2.1rem);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: #ffffff;
   opacity: 1;
   visibility: visible;

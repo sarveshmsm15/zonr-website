@@ -2,6 +2,7 @@ export const ZONR_LINKS = {
   playStore: 'https://play.google.com/store/apps/details?id=com.parkspace.parkspace&pcampaignid=web_share',
   webPortal: 'https://zonr-admin.netlify.app/app/',
   apkDownload: 'https://zonr-admin.netlify.app/api/app/download',
+  instagram: 'https://www.instagram.com/zonrapp?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==',
   showcase: 'https://sarveshmsm15.github.io/zonr-smart-parking/',
   wildarion: 'https://wildarion.netlify.app/',
   privacy: 'https://sarveshmsm15.github.io/platzzonr-app/privacy/',
@@ -320,8 +321,9 @@ export const CUTAWAY_ZONES = [
     badge: 'B2–B4 · Live Estimates',
     description:
       'Search any city, area, or landmark to compare nearby parking bays by Car (4W), Bike (2W), or EV compatibility before you leave.',
-    x: '28%',
-    y: '66%',
+    image: './images/sec2-parking.jpg',
+    x: '29%',
+    y: '72%',
   },
   {
     id: 'qr-checkin',
@@ -330,8 +332,9 @@ export const CUTAWAY_ZONES = [
     badge: 'L1 · Instant Scan',
     description:
       'Present your ZNR Booking QR (e.g. ZNR-261122-00001) at the gate for host-confirmed arrival and instant check-in.',
+    image: './images/sec1-lifestyle.jpg',
     x: '44%',
-    y: '54%',
+    y: '62%',
   },
   {
     id: 'ev-charging',
@@ -340,8 +343,9 @@ export const CUTAWAY_ZONES = [
     badge: 'L2 · Commercial & Home',
     description:
       'Locate chargers with transparent kWh/session pricing, connector specs, and recorded charging session history.',
-    x: '60%',
-    y: '46%',
+    image: './images/sec2-ev.jpg',
+    x: '59%',
+    y: '56%',
   },
   {
     id: 'find-vehicle',
@@ -350,8 +354,9 @@ export const CUTAWAY_ZONES = [
     badge: 'Floor · Section · Bay',
     description:
       'Save your exact Floor, Section, Bay number, a bay photo, and approximate GPS pin right inside your active booking.',
-    x: '37%',
-    y: '39%',
+    image: './images/hero-night.jpg',
+    x: '38%',
+    y: '52%',
   },
   {
     id: 'host-portal',
@@ -360,8 +365,9 @@ export const CUTAWAY_ZONES = [
     badge: 'Driveways & Lots',
     description:
       'List unused residential driveways or commercial bays, approve booking requests, and track weekly Monday (IST) settlements.',
-    x: '68%',
-    y: '33%',
+    image: './images/sec2-host.jpg',
+    x: '66%',
+    y: '48%',
   },
   {
     id: 'zonr-ai',
@@ -370,7 +376,8 @@ export const CUTAWAY_ZONES = [
     badge: 'Smart Assistant',
     description:
       'Ask ZONR AI to locate the cheapest parking near you, compare stays, or guide you through rescheduling.',
-    x: '52%',
-    y: '24%',
+    image: './images/sec3-atrium.jpg',
+    x: '51%',
+    y: '42%',
   },
 ];

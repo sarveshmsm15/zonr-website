@@ -76,7 +76,7 @@ export default function Hero() {
             fontSize: 'clamp(0.95rem, 1.15vw, 1.15rem)',
           }}
         >
-          Smart Parking. Seamless Journeys. Discover bays, charge your EV, and arrive with QR.
+          Smart Parking-Seamless Journeys. Discover bays, charge your EV, and arrive with QR.
         </p>
         <div
           style={{

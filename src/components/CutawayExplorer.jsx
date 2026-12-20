@@ -3,7 +3,6 @@ import { CUTAWAY_ZONES, ZONR_LINKS } from '../data/zonrData';
 
 export default function CutawayExplorer() {
   const [activeId, setActiveId] = useState(CUTAWAY_ZONES[0].id);
-  const activeZone = CUTAWAY_ZONES.find((z) => z.id === activeId) || CUTAWAY_ZONES[0];
 
   return (
     <section
@@ -81,22 +80,28 @@ export default function CutawayExplorer() {
           })}
         </div>
 
-        {/* 3D Cutaway Model + Interactive Hotspots + Floating Card */}
+        {/* 3D Cutaway Model + Interactive Hotspots with Card Directly Above Clicked Dot */}
         <div
           style={{
             position: 'relative',
             borderRadius: '24px',
-            overflow: 'hidden',
+            overflow: 'visible',
             background: '#ffb82e',
             boxShadow: '0 28px 70px rgba(80, 42, 0, 0.28)',
             aspectRatio: '16 / 8.5',
-            minHeight: '420px',
+            minHeight: '440px',
           }}
         >
           <img
             src="./images/sec7-3d-cutaway.jpg"
             alt="ZONR 3D Architectural Mobility Cutaway"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              borderRadius: '24px',
+              display: 'block',
+            }}
           />
 
           {/* B2-B4 Smart Bays Pill */}
@@ -114,75 +119,98 @@ export default function CutawayExplorer() {
               fontWeight: 700,
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
+              zIndex: 3,
             }}
           >
             B2–B4 SMART BAYS · EV &amp; QR READY
           </div>
 
-          {/* Interactive Hotspot Dots */}
+          {/* Interactive Hotspot Dots + Floating Card Directly Above Active Dot */}
           {CUTAWAY_ZONES.map((zone) => {
             const isAct = zone.id === activeId;
             return (
-              <button
+              <div
                 key={zone.id}
-                type="button"
-                aria-label={`Inspect ${zone.title}`}
-                onClick={() => setActiveId(zone.id)}
-                className={`point-item ${isAct ? 'is-active' : ''}`}
-                style={{ left: zone.x, top: zone.y, background: 'none', border: 'none' }}
+                style={{
+                  position: 'absolute',
+                  left: zone.x,
+                  top: zone.y,
+                  transform: 'translate(-50%, -50%)',
+                  zIndex: isAct ? 12 : 4,
+                }}
               >
-                <div className="point-area">
-                  <div className="point-dot" />
-                </div>
-              </button>
+                {/* Card directly above the clicked hotspot dot */}
+                {isAct && (
+                  <div
+                    key={zone.id}
+                    className="area-card-animate"
+                    style={{
+                      position: 'absolute',
+                      left: '50%',
+                      bottom: 'calc(100% + 14px)',
+                      transform: 'translateX(-50%)',
+                      width: 'min(320px, 80vw)',
+                      background: '#ffffff',
+                      borderRadius: '16px',
+                      overflow: 'hidden',
+                      boxShadow: '0 22px 50px rgba(0, 0, 0, 0.28)',
+                      pointerEvents: 'auto',
+                    }}
+                  >
+                    <div style={{ height: '115px', width: '100%', overflow: 'hidden' }}>
+                      <img
+                        src={zone.image}
+                        alt={zone.title}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
+                    </div>
+                    <div style={{ padding: '1.15rem 1.25rem 1.25rem' }}>
+                      <div className="subtitle-eyebrow" style={{ fontSize: '0.65rem' }}>
+                        {zone.badge}
+                      </div>
+                      <h3
+                        style={{
+                          fontFamily: 'var(--font-display)',
+                          fontSize: '1.6rem',
+                          fontWeight: 700,
+                          textTransform: 'uppercase',
+                          color: 'var(--charcoal)',
+                          marginTop: '0.2rem',
+                          lineHeight: 1.05,
+                        }}
+                      >
+                        {zone.title}
+                      </h3>
+                      <p className="paragraph" style={{ fontSize: '0.82rem', marginTop: '0.45rem', lineHeight: 1.45 }}>
+                        {zone.description}
+                      </p>
+                      <a
+                        href={ZONR_LINKS.playStore}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="star-btn solid-dark"
+                        style={{ marginTop: '0.85rem', padding: '0.5rem 1rem', fontSize: '0.66rem' }}
+                      >
+                        EXPLORE IN PLATTZONR
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  aria-label={`Inspect ${zone.title}`}
+                  onClick={() => setActiveId(zone.id)}
+                  className={`point-item ${isAct ? 'is-active' : ''}`}
+                  style={{ position: 'relative', left: 0, top: 0, transform: 'none', background: 'none', border: 'none' }}
+                >
+                  <div className="point-area">
+                    <div className="point-dot" />
+                  </div>
+                </button>
+              </div>
             );
           })}
-
-          {/* Floating Detail Card */}
-          <div
-            key={activeZone.id}
-            className="area-card-animate"
-            style={{
-              position: 'absolute',
-              right: '2rem',
-              bottom: '2rem',
-              width: 'min(360px, 86vw)',
-              background: '#ffffff',
-              borderRadius: '18px',
-              padding: '1.65rem',
-              boxShadow: '0 22px 50px rgba(0, 0, 0, 0.25)',
-              zIndex: 6,
-            }}
-          >
-            <div className="subtitle-eyebrow" style={{ fontSize: '0.68rem' }}>
-              {activeZone.badge}
-            </div>
-            <h3
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.9rem',
-                fontWeight: 700,
-                textTransform: 'uppercase',
-                color: 'var(--charcoal)',
-                marginTop: '0.25rem',
-                lineHeight: 1.05,
-              }}
-            >
-              {activeZone.title}
-            </h3>
-            <p className="paragraph" style={{ fontSize: '0.88rem', marginTop: '0.6rem' }}>
-              {activeZone.description}
-            </p>
-            <a
-              href={ZONR_LINKS.playStore}
-              target="_blank"
-              rel="noreferrer"
-              className="star-btn solid-dark"
-              style={{ marginTop: '1.15rem', padding: '0.65rem 1.25rem', fontSize: '0.7rem' }}
-            >
-              EXPLORE IN PLATTZONR
-            </a>
-          </div>
         </div>
       </div>
     </section>

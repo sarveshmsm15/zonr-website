@@ -3,10 +3,7 @@ import {
   Download,
   Smartphone,
   ShieldCheck,
-  QrCode,
-  Zap,
-  CreditCard,
-  Clock,
+  Instagram,
   Trash2,
   CheckCircle2,
   Info,
@@ -132,22 +129,40 @@ export default function AppDownloadHub() {
             <div style={{ position: 'relative', zIndex: 2 }}>
               <div
                 style={{
-                  display: 'inline-flex',
+                  display: 'flex',
                   alignItems: 'center',
-                  gap: '0.5rem',
-                  padding: '0.35rem 0.85rem',
-                  borderRadius: '999px',
-                  background: 'rgba(255, 167, 0, 0.18)',
-                  color: 'var(--gold-light)',
-                  fontSize: '0.72rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
+                  gap: '1rem',
                   marginBottom: '1.25rem',
                 }}
               >
-                <Smartphone size={13} />
-                ANDROID 7.0+ · 32 MB
+                <img
+                  src="./images/zonr-logo.png"
+                  alt="ZONR App Logo"
+                  style={{
+                    width: '54px',
+                    height: '54px',
+                    borderRadius: '13px',
+                    boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
+                  }}
+                />
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.35rem 0.85rem',
+                    borderRadius: '999px',
+                    background: 'rgba(255, 167, 0, 0.18)',
+                    color: 'var(--gold-light)',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  <Smartphone size={13} />
+                  ANDROID 7.0+ · 32 MB
+                </div>
               </div>
 
               <h3
@@ -288,6 +303,16 @@ export default function AppDownloadHub() {
                 style={{ padding: '0.55rem 1.1rem', fontSize: '0.7rem' }}
               >
                 EMAIL SUPPORT
+              </a>
+              <a
+                href={ZONR_LINKS.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="star-btn"
+                style={{ padding: '0.55rem 1.1rem', fontSize: '0.7rem' }}
+              >
+                <Instagram size={13} />
+                FOLLOW ON INSTAGRAM
               </a>
             </div>
           </div>

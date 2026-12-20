@@ -148,17 +148,17 @@ export default function Header() {
         <div className="header-inner">
           {/* Brand Lockup */}
           <a href="#top" className="flex items-center gap-2.5 shrink-0" aria-label="ZONR Home">
-            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <rect width="36" height="36" rx="8" fill="#FFA700" />
-              <path
-                d="M9 11H27L13 25H27"
-                stroke="#322C2C"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="24.5" cy="11" r="2.2" fill="#83135A" />
-            </svg>
+            <img
+              src="./images/zonr-logo.png"
+              alt="ZONR App Logo"
+              style={{
+                width: '38px',
+                height: '38px',
+                borderRadius: '9px',
+                objectFit: 'cover',
+                boxShadow: '0 2px 10px rgba(0,0,0,0.28)',
+              }}
+            />
             <div className="flex flex-col leading-none">
               <span
                 style={{
