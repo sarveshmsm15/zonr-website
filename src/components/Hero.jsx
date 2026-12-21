@@ -94,9 +94,9 @@ export default function Hero() {
           <p
             className="paragraph white"
             style={{
-              maxWidth: '560px',
-              fontSize: 'clamp(0.9rem, 1.1vw, 1.12rem)',
-              textShadow: '0 2px 12px rgba(0,0,0,0.45)',
+              maxWidth: '720px',
+              fontSize: 'clamp(0.92rem, 1.1vw, 1.12rem)',
+              textShadow: '0 2px 14px rgba(0,0,0,0.6)',
             }}
           >
             Smart Parking. Seamless Journeys. Discover bays, charge your EV, and arrive with QR.
@@ -110,7 +110,15 @@ export default function Hero() {
               pointerEvents: 'auto',
             }}
           >
-            <a href="#download-app" className="star-btn outline-white">
+            <a
+              href="#download-app"
+              className="star-btn outline-white"
+              style={{
+                background: 'rgba(25, 22, 26, 0.74)',
+                borderColor: 'rgba(255, 255, 255, 0.85)',
+                color: '#ffffff',
+              }}
+            >
               DOWNLOAD APK (32 MB)
             </a>
             <a
