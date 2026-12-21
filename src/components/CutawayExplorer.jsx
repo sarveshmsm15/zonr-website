@@ -3,6 +3,7 @@ import { CUTAWAY_ZONES, ZONR_LINKS } from '../data/zonrData';
 
 export default function CutawayExplorer() {
   const [activeId, setActiveId] = useState(CUTAWAY_ZONES[0].id);
+  const activeZone = CUTAWAY_ZONES.find((z) => z.id === activeId) || CUTAWAY_ZONES[0];
 
   return (
     <section
@@ -21,7 +22,7 @@ export default function CutawayExplorer() {
       />
 
       <div style={{ maxWidth: '1400px', margin: '0 auto', position: 'relative', zIndex: 2 }}>
-        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
           <div
             className="subtitle-eyebrow"
             style={{ color: 'rgba(255,255,255,0.88)', marginBottom: '0.5rem' }}
@@ -37,8 +38,8 @@ export default function CutawayExplorer() {
             display: 'flex',
             justifyContent: 'center',
             flexWrap: 'wrap',
-            gap: '1.25rem',
-            marginBottom: '3rem',
+            gap: '0.75rem 1.35rem',
+            marginBottom: '2.5rem',
           }}
         >
           {CUTAWAY_ZONES.map((zone) => {
@@ -55,11 +56,11 @@ export default function CutawayExplorer() {
                   background: 'none',
                   border: 'none',
                   color: '#ffffff',
-                  opacity: isAct ? 1 : 0.55,
+                  opacity: isAct ? 1 : 0.6,
                   fontFamily: 'var(--font-display)',
-                  fontSize: '1.25rem',
+                  fontSize: 'clamp(1rem, 1.3vw, 1.3rem)',
                   fontWeight: 700,
-                  letterSpacing: '0.03em',
+                  letterSpacing: '0.04em',
                   textTransform: 'uppercase',
                   transition: 'opacity 0.3s ease',
                 }}
@@ -80,18 +81,8 @@ export default function CutawayExplorer() {
           })}
         </div>
 
-        {/* 3D Cutaway Model + Interactive Hotspots with Card Directly Above Clicked Dot */}
-        <div
-          style={{
-            position: 'relative',
-            borderRadius: '24px',
-            overflow: 'visible',
-            background: '#ffb82e',
-            boxShadow: '0 28px 70px rgba(80, 42, 0, 0.28)',
-            aspectRatio: '16 / 8.5',
-            minHeight: '440px',
-          }}
-        >
+        {/* 3D Cutaway Model + Interactive Hotspots */}
+        <div className="cutaway-stage">
           <img
             src="./images/sec7-3d-cutaway.jpg"
             alt="ZONR 3D Architectural Mobility Cutaway"
@@ -105,27 +96,11 @@ export default function CutawayExplorer() {
           />
 
           {/* B2-B4 Smart Bays Pill */}
-          <div
-            style={{
-              position: 'absolute',
-              left: '2rem',
-              bottom: '2rem',
-              background: 'rgba(20, 18, 20, 0.78)',
-              backdropFilter: 'blur(10px)',
-              color: '#fff',
-              padding: '0.5rem 1rem',
-              borderRadius: '999px',
-              fontSize: '0.72rem',
-              fontWeight: 700,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              zIndex: 3,
-            }}
-          >
+          <div className="cutaway-bays-pill">
             B2–B4 SMART BAYS · EV &amp; QR READY
           </div>
 
-          {/* Interactive Hotspot Dots + Floating Card Directly Above Active Dot */}
+          {/* Interactive Hotspot Dots + Desktop Card Above Active Dot */}
           {CUTAWAY_ZONES.map((zone) => {
             const isAct = zone.id === activeId;
             return (
@@ -139,24 +114,9 @@ export default function CutawayExplorer() {
                   zIndex: isAct ? 12 : 4,
                 }}
               >
-                {/* Card directly above the clicked hotspot dot */}
+                {/* Desktop-only floating card directly above the clicked hotspot dot */}
                 {isAct && (
-                  <div
-                    key={zone.id}
-                    className="area-card-animate"
-                    style={{
-                      position: 'absolute',
-                      left: '50%',
-                      bottom: 'calc(100% + 14px)',
-                      transform: 'translateX(-50%)',
-                      width: 'min(320px, 80vw)',
-                      background: '#ffffff',
-                      borderRadius: '16px',
-                      overflow: 'hidden',
-                      boxShadow: '0 22px 50px rgba(0, 0, 0, 0.28)',
-                      pointerEvents: 'auto',
-                    }}
-                  >
+                  <div key={zone.id} className="area-card-animate cutaway-desktop-card">
                     <div style={{ height: '115px', width: '100%', overflow: 'hidden' }}>
                       <img
                         src={zone.image}
@@ -211,6 +171,47 @@ export default function CutawayExplorer() {
               </div>
             );
           })}
+        </div>
+
+        {/* Mobile-only Clean Full-Width Card Below 3D Cutaway (no clipping!) */}
+        <div key={activeZone.id} className="area-card-animate cutaway-mobile-card">
+          <div style={{ height: '160px', width: '100%', overflow: 'hidden' }}>
+            <img
+              src={activeZone.image}
+              alt={activeZone.title}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+          </div>
+          <div style={{ padding: '1.25rem 1.35rem 1.4rem' }}>
+            <div className="subtitle-eyebrow" style={{ fontSize: '0.68rem' }}>
+              {activeZone.badge}
+            </div>
+            <h3
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '1.75rem',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                color: 'var(--charcoal)',
+                marginTop: '0.2rem',
+                lineHeight: 1.05,
+              }}
+            >
+              {activeZone.title}
+            </h3>
+            <p className="paragraph" style={{ fontSize: '0.9rem', marginTop: '0.5rem', lineHeight: 1.5 }}>
+              {activeZone.description}
+            </p>
+            <a
+              href={ZONR_LINKS.playStore}
+              target="_blank"
+              rel="noreferrer"
+              className="star-btn solid-dark"
+              style={{ marginTop: '1rem', width: '100%', padding: '0.72rem 1rem', fontSize: '0.72rem' }}
+            >
+              EXPLORE IN PLATTZONR
+            </a>
+          </div>
         </div>
       </div>
     </section>

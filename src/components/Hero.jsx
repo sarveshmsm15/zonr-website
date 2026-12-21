@@ -35,7 +35,7 @@ export default function Hero() {
                   position: 'absolute',
                   inset: 0,
                   background:
-                    'radial-gradient(circle at center, rgba(16,14,18,0.28) 0%, rgba(16,14,18,0.68) 100%)',
+                    'linear-gradient(180deg, rgba(16,14,18,0.58) 0%, rgba(16,14,18,0.22) 45%, rgba(16,14,18,0.65) 100%)',
                 }}
               />
             </div>
@@ -46,7 +46,7 @@ export default function Hero() {
       {/* Bottom fade into #f6f5f0 */}
       <div className="hero-bottom-fade" />
 
-      {/* Centered Hero Copy */}
+      {/* Top-positioned Stepped/Slanting Title + Bottom Floating CTAs */}
       <div
         style={{
           position: 'absolute',
@@ -54,52 +54,75 @@ export default function Hero() {
           zIndex: 6,
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          textAlign: 'center',
-          padding: '0 5vw',
+          justifyContent: 'space-between',
+          padding: 'clamp(5.2rem, 11vh, 8.5rem) 5vw clamp(4.5rem, 9vh, 6.5rem)',
           pointerEvents: 'none',
         }}
       >
-        <div
-          className="subtitle-eyebrow"
-          style={{ color: 'var(--gold-light)', marginBottom: '0.8rem', letterSpacing: '0.35em' }}
-        >
-          WILDARION TECHNOLOGIES PRESENTS
+        {/* Upper Block: Eyebrow + Stepped/Slanting FIND / YOUR / ZONR */}
+        <div style={{ maxWidth: '1100px', margin: '0 auto', width: '100%' }}>
+          <div
+            className="subtitle-eyebrow"
+            style={{
+              color: 'var(--gold-light)',
+              marginBottom: '0.65rem',
+              letterSpacing: '0.32em',
+              textAlign: 'left',
+            }}
+          >
+            WILDARION TECHNOLOGIES PRESENTS
+          </div>
+
+          <h1 className="title-hero hero-stepped-title" aria-label="FIND YOUR ZONR">
+            <span className="step-1">FIND</span>
+            <span className="step-2">YOUR</span>
+            <span className="step-3">ZONR</span>
+          </h1>
         </div>
-        <h1 className="title-hero">FIND YOUR ZONR</h1>
-        <p
-          className="paragraph white"
-          style={{
-            maxWidth: '580px',
-            marginTop: '1rem',
-            fontSize: 'clamp(0.95rem, 1.15vw, 1.15rem)',
-          }}
-        >
-          Smart Parking-Seamless Journeys. Discover bays, charge your EV, and arrive with QR.
-        </p>
+
+        {/* Lower Floating Block: Subtitle + Bottom Floating CTAs */}
         <div
           style={{
             display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            gap: '1rem',
-            marginTop: '2rem',
-            pointerEvents: 'auto',
+            flexDirection: 'column',
+            alignItems: 'center',
+            textAlign: 'center',
+            gap: '1.1rem',
+            width: '100%',
           }}
         >
-          <a href="#download-app" className="star-btn outline-white">
-            DOWNLOAD APK (32 MB)
-          </a>
-          <a
-            href={ZONR_LINKS.playStore}
-            target="_blank"
-            rel="noreferrer"
-            className="star-btn"
-            style={{ background: '#fff', color: '#322c2c', borderColor: '#fff' }}
+          <p
+            className="paragraph white"
+            style={{
+              maxWidth: '560px',
+              fontSize: 'clamp(0.9rem, 1.1vw, 1.12rem)',
+              textShadow: '0 2px 12px rgba(0,0,0,0.45)',
+            }}
           >
-            GET ON GOOGLE PLAY
-          </a>
+            Smart Parking. Seamless Journeys. Discover bays, charge your EV, and arrive with QR.
+          </p>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              gap: '0.85rem',
+              pointerEvents: 'auto',
+            }}
+          >
+            <a href="#download-app" className="star-btn outline-white">
+              DOWNLOAD APK (32 MB)
+            </a>
+            <a
+              href={ZONR_LINKS.playStore}
+              target="_blank"
+              rel="noreferrer"
+              className="star-btn"
+              style={{ background: '#fff', color: '#322c2c', borderColor: '#fff' }}
+            >
+              GET ON GOOGLE PLAY
+            </a>
+          </div>
         </div>
       </div>
 
