@@ -60,14 +60,13 @@ export default function Hero() {
         }}
       >
         {/* Upper Block: Eyebrow + Stepped/Slanting FIND / YOUR / ZONR */}
-        <div style={{ maxWidth: '1100px', margin: '0 auto', width: '100%' }}>
+        <div className="hero-title-block">
           <div
             className="subtitle-eyebrow"
             style={{
               color: 'var(--gold-light)',
-              marginBottom: '0.65rem',
+              marginBottom: '0.75rem',
               letterSpacing: '0.32em',
-              textAlign: 'left',
             }}
           >
             WILDARION TECHNOLOGIES PRESENTS
@@ -94,12 +93,12 @@ export default function Hero() {
           <p
             className="paragraph white"
             style={{
-              maxWidth: '720px',
-              fontSize: 'clamp(0.92rem, 1.1vw, 1.12rem)',
-              textShadow: '0 2px 14px rgba(0,0,0,0.6)',
+              maxWidth: '560px',
+              fontSize: 'clamp(0.9rem, 1.1vw, 1.12rem)',
+              textShadow: '0 2px 12px rgba(0,0,0,0.45)',
             }}
           >
-            Smart Parking. Seamless Journeys. Discover bays, charge your EV, and arrive with QR.
+            Smart Parking - Seamless Journeys. Discover bays, charge your EV, and arrive with QR.
           </p>
           <div
             style={{
@@ -110,15 +109,7 @@ export default function Hero() {
               pointerEvents: 'auto',
             }}
           >
-            <a
-              href="#download-app"
-              className="star-btn outline-white"
-              style={{
-                background: 'rgba(25, 22, 26, 0.74)',
-                borderColor: 'rgba(255, 255, 255, 0.85)',
-                color: '#ffffff',
-              }}
-            >
+            <a href="#download-app" className="star-btn outline-white">
               DOWNLOAD APK (32 MB)
             </a>
             <a
