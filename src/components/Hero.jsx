@@ -59,13 +59,22 @@ export default function Hero() {
           pointerEvents: 'none',
         }}
       >
-        {/* Upper Block: Eyebrow + Full-Width Left/Center/Right FIND / YOUR / ZONR */}
-        <div style={{ maxWidth: '1400px', margin: '0 auto', width: '100%' }}>
+        {/* Full-Screen Diagonal Stepped Title: Top-Left FIND -> Center YOUR -> Bottom-Right ZONR */}
+        <div
+          style={{
+            width: '100%',
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            paddingBottom: '1.5rem',
+          }}
+        >
           <div
             className="subtitle-eyebrow"
             style={{
               color: 'var(--gold-light)',
-              marginBottom: '0.65rem',
+              marginBottom: '0.75rem',
               letterSpacing: '0.32em',
               textAlign: 'left',
             }}
