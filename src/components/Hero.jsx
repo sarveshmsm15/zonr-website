@@ -59,14 +59,15 @@ export default function Hero() {
           pointerEvents: 'none',
         }}
       >
-        {/* Upper Block: Eyebrow + Stepped/Slanting FIND / YOUR / ZONR */}
-        <div className="hero-title-block">
+        {/* Upper Block: Eyebrow + Full-Width Left/Center/Right FIND / YOUR / ZONR */}
+        <div style={{ maxWidth: '1400px', margin: '0 auto', width: '100%' }}>
           <div
             className="subtitle-eyebrow"
             style={{
               color: 'var(--gold-light)',
-              marginBottom: '0.75rem',
+              marginBottom: '0.65rem',
               letterSpacing: '0.32em',
+              textAlign: 'left',
             }}
           >
             WILDARION TECHNOLOGIES PRESENTS
@@ -98,7 +99,7 @@ export default function Hero() {
               textShadow: '0 2px 12px rgba(0,0,0,0.45)',
             }}
           >
-            Smart Parking - Seamless Journeys. Discover bays, charge your EV, and arrive with QR.
+            Smart Parking. Seamless Journeys. Discover bays, charge your EV, and arrive with QR.
           </p>
           <div
             style={{

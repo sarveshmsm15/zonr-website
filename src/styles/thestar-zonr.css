@@ -731,52 +731,33 @@ button {
 }
 
 /* ==========================================
-   STEPPED HERO TITLE (FIND / YOUR / ZONR)
+   STEPPED HERO TITLE (LEFT -> CENTER -> RIGHT)
    ========================================== */
-.hero-title-block {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-}
-
 .hero-stepped-title {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  line-height: 0.88;
+  width: 100%;
+  line-height: 0.92;
   font-size: clamp(3.6rem, 8.2vw, 7.6rem);
   text-shadow: 0 8px 32px rgba(0, 0, 0, 0.38);
 }
 
 .hero-stepped-title .step-1 {
-  margin-left: 0;
+  align-self: flex-start;
+  text-align: left;
 }
 
 .hero-stepped-title .step-2 {
-  margin-left: clamp(2.8rem, 10vw, 9.5rem);
+  align-self: center;
+  text-align: center;
 }
 
 .hero-stepped-title .step-3 {
-  margin-left: clamp(5.6rem, 20vw, 19rem);
-}
-
-.hero-progress-wrap {
-  bottom: 2rem;
+  align-self: flex-end;
+  text-align: right;
 }
 
 @media (max-width: 767px) {
-  .hero-title-block {
-    margin: 0 auto;
-  }
-
-  .hero-stepped-title .step-2 {
-    margin-left: 2.5rem;
-  }
-
-  .hero-stepped-title .step-3 {
-    margin-left: 5rem;
-  }
-
   .hero-progress-wrap {
     bottom: 1.35rem;
     left: 50%;
